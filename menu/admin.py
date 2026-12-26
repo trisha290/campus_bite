@@ -1,3 +1,15 @@
 from django.contrib import admin
+from .models import Category, FoodItem
 
-# Register your models here.
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('name', 'created_at')
+    search_fields = ('name',)
+
+
+@admin.register(FoodItem)
+class FoodItemAdmin(admin.ModelAdmin):
+    list_display = ('name', 'category', 'price', 'is_veg', 'is_available')
+    list_filter = ('category', 'is_veg', 'is_available')
+    search_fields = ('name',)
