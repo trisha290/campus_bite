@@ -1,0 +1,34 @@
+{% extends 'inventory/shell.html' %}
+{% block content %}
+<header><div><h1>Inventory</h1><p>Monitor ingredient levels and incoming deliveries.</p></div><a class="primary" href="{% url 'stock_in' %}"><i data-icon="plus"></i>Receive stock</a></header>
+<div class="stats">
+<section><i data-icon="box"></i><div>Total ingredients<strong>{{ ingredients|length }}</strong></div></section>
+<section><i data-icon="check"></i><div>Healthy stock<strong>{{ healthy_count }}</strong></div></section>
+<section><i data-icon="alert"></i><div>Low stock<strong>{{ low_count }}</strong></div></section>
+<section><i data-icon="book"></i><div>Recipe links<strong>{{ recipe_count }}</strong></div></section>
+</div>
+<div class="layout">
+<section class="list">
+<div class="toolbar"><h2>Ingredient stock</h2><label class="search"><i data-icon="search"></i><input type="search" placeholder="Search ingredients" aria-label="Search ingredients"></label></div>
+<div class="filters"><button data-filter="all" aria-pressed="true">All items</button><button data-filter="ok" aria-pressed="false">In stock</button><button data-filter="low" aria-pressed="false">Low stock</button></div>
+<div class="scroll"><table><thead><tr><th>Ingredient</th><th>In stock</th><th>Reorder at</th><th>Status</th></tr></thead>
+<tbody>{% for item in ingredients %}
+<tr data-stock="{% if item.is_low %}low{% else %}ok{% endif %}" {% if item.is_low %}class="table-danger"{% endif %}>
+<td><div class="name"><span class="food" aria-hidden="true"></span>{{ item.name }}</div></td>
+<td>{{ item.stock_qty|floatformat:"-3" }} {{ item.unit }}<span class="mobile-level">Reorder at {{ item.reorder_level|floatformat:"-3" }} {{ item.unit }}</span></td><td>{{ item.reorder_level|floatformat:"-3" }} {{ item.unit }}</td>
+<td><span class="pill">{% if item.is_low %}Reorder needed{% else %}In stock{% endif %}</span></td></tr>
+{% empty %}<tr><td colspan="4">No ingredients yet.</td></tr>{% endfor %}</tbody></table></div>
+<p hidden id="empty" role="status">No matches. Try another name or filter.</p>
+</section>
+<div class="rail">
+<section><h2>Stock health</h2>
+<div class="ring" data-total="{{ ingredients|length }}" data-healthy="{{ healthy_count }}"><div><strong>—</strong>Healthy</div></div>
+<div class="pair"><span><em></em>In stock</span><b>{{ healthy_count }}</b></div>
+<div class="pair"><span><em class="orange"></em>Low stock</span><b>{{ low_count }}</b></div>
+</section>
+<section><h2>Recent deliveries</h2>
+{% for entry in recent_entries %}<div class="delivery"><div class="pair"><b>{{ entry.ingredient.name }}</b><b>+{{ entry.quantity|floatformat:"-3" }} {{ entry.ingredient.unit }}</b></div><p>{{ entry.supplier }} · {{ entry.received_on|date:"j M Y" }}</p><p>Recorded by {{ entry.added_by.username }}</p></div>
+{% empty %}<p>No deliveries recorded yet.</p>{% endfor %}
+<a class="link" href="{% url 'stock_in' %}">Record a delivery →</a></section>
+</div></div>
+{% endblock %}

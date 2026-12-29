@@ -1,0 +1,10 @@
+{% extends 'inventory/shell.html' %}
+{% block title %}Receive stock{% endblock %}
+{% block content %}
+<div class="formwrap"><a class="link" href="{% url 'stock_list' %}">← Inventory</a>
+<header><div><h1>Receive stock</h1><p>Save a delivery to increase the ingredient’s stock level.</p></div></header>
+<section class="formbox"><form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}
+{% if field.name == 'quantity' %}<p>Use the ingredient’s stock unit (kg, litres or pieces).</p>{% endif %}</div>{% endfor %}
+<footer><button class="primary">Save delivery</button><a href="{% url 'stock_list' %}">Cancel</a></footer></form></section></div>
+{% endblock %}

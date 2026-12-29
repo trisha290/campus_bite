@@ -1,0 +1,19 @@
+{% extends 'inventory/shell.html' %}{% load static %}
+{% block title %}Sales analytics{% endblock %}
+{% block content %}
+<header><div><h1>Sales analytics</h1><p>All-time sales and current inventory alerts.</p></div><a class="primary" href="{% url 'export_csv' %}"><i data-icon="download"></i>Export CSV</a></header>
+{% if not integrated %}<div class="notice">Sales data is awaiting Member 2’s order integration. Stock alerts are live.</div>{% endif %}
+<div class="stats">
+<section><i data-icon="book"></i><div>Orders placed<strong>{{ order_count }}</strong></div></section>
+<section><i data-icon="dish"></i><div>Portions ordered<strong>{{ portions }}</strong></div></section>
+<section><i data-icon="clock"></i><div>Busiest hour<strong>{{ peak_hour }}</strong></div></section>
+<section><i data-icon="alert"></i><div>Low stock<strong>{{ low_stock|length }}</strong></div></section>
+</div>
+<div class="charts">
+<section><h2>Top 5 items</h2><p>Portions ordered by menu item</p>
+{% if portions %}<img class="img-fluid" src="{% static 'reports/top_items.png' %}?v={{ cache_version }}" alt="Top five items by portions ordered">{% else %}<div class="blank"><i data-icon="bars"></i>No item sales yet</div>{% endif %}</section>
+<section><h2>Rush hours</h2><p>Orders by hour of day</p>
+{% if has_orders %}<img class="img-fluid" src="{% static 'reports/orders_by_hour.png' %}?v={{ cache_version }}" alt="Order count by hour">{% else %}<div class="blank"><i data-icon="clock"></i>No orders yet</div>{% endif %}</section>
+<section><h2>Stock alerts</h2>{% for item in low_stock %}<div class="pair"><b>{{ item.name }}</b><span>{{ item.stock_qty }} / {{ item.reorder_level }} {{ item.unit }}</span></div>{% empty %}<p>No ingredients at or below their reorder level.</p>{% endfor %}<a class="link" href="{% url 'stock_list' %}">View inventory →</a></section>
+<section><h2>Demand summary</h2><div class="pair">Peak portion hour<b>{{ portion_peak }}</b></div><div class="pair">Average portions per hour<b>{{ average|floatformat:2 }}</b></div><div class="pair">Categories sold<b>{{ category_count }}</b></div></section>
+</div>{% endblock %}

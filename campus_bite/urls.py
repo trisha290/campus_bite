@@ -8,6 +8,6 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('menu/', include('menu.urls')),
     # Member 2 will add:  path('orders/', include('orders.urls')),
-    # Member 3 will add:  path('inventory/', include('inventory.urls')),
-    # Member 3 will add:  path('reports/', include('reports.urls')),
+    path('inventory/', include('inventory.urls')),
+    path('reports/', include('reports.urls')),
 ]

@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Inventory{% endblock %} · Campus Bite</title>
+<link rel="stylesheet" href="{% static 'bite/style.css' %}">
+<script defer src="{% static 'bite/ui.js' %}"></script></head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#d3f670"/><path d="M7 24h26M9 20a11 10 0 0 1 22 0ZM12 29h16M20 10V7" fill="none" stroke="#14382e" stroke-width="3" stroke-linecap="round"/></svg>Campus Bite</div>
+<nav>
+{% with route=request.resolver_match.url_name %}
+<small>Workspace</small>
+<a class="{% if route == 'stock_list' %}active{% endif %}" href="{% url 'stock_list' %}"><i data-icon="box"></i>Inventory</a>
+<a class="{% if route == 'stock_in' %}active{% endif %}" href="{% url 'stock_in' %}"><i data-icon="truck"></i>Receive stock</a>
+{% if user.is_superuser %}<a class="{% if route == 'dashboard' or route == 'reports_home' %}active{% endif %}" href="{% url 'dashboard' %}"><i data-icon="bars"></i>Analytics</a>{% endif %}
+{% url 'order_board' as board %}{% if board %}<a href="{{ board }}"><i data-icon="dish"></i>Kitchen board</a>{% endif %}
+{% if user.is_superuser %}
+<small>Manage</small>
+<a href="{% url 'admin:inventory_ingredient_changelist' %}"><i data-icon="leaf"></i>Ingredients</a>
+<a href="{% url 'admin:inventory_recipe_changelist' %}"><i data-icon="book"></i>Recipes</a>
+<a href="{% url 'admin:index' %}"><i data-icon="grid"></i>Django admin</a>
+{% endif %}
+{% endwith %}
+</nav>
+<div class="profile"><b>{{ user.username|first|upper }}</b><div>{{ user.username }}<span>{% if user.is_superuser %}Manager{% else %}Staff{% endif %}</span></div><a href="{% url 'logout' %}" aria-label="Log out" title="Log out"><i data-icon="exit"></i></a></div>
+</aside>
+<main>
+{% for message in messages %}<div role="status" class="notice">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>

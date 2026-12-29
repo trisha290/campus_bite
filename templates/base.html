@@ -32,11 +32,13 @@
                     {% if user.is_authenticated %}
                         {% if user.is_staff %}
                             <li class="nav-item"><a class="nav-link text-info" href="/orders/board/">Kitchen Board</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'stock_list' %}">Inventory</a></li>
                         {% endif %}
                         {% if user.is_superuser %}
                             <li class="nav-item"><a class="nav-link text-warning" href="/reports/dashboard/">Analytics</a></li>
                         {% endif %}
-                        <li class="nav-item"><a class="nav-link" href="{% url 'cart_page' %}">🛒 Cart</a></li>
+                        {% url 'cart_page' as cart_url %}
+                        {% if cart_url %}<li class="nav-item"><a class="nav-link" href="{{ cart_url }}">🛒 Cart</a></li>{% endif %}
                         <li class="nav-item"><span class="nav-link text-light">Hi, {{ user.username }}</span></li>
                         <li class="nav-item"><a class="nav-link btn btn-outline-danger btn-sm text-light ms-2" href="{% url 'logout' %}">Logout</a></li>
                     {% else %}

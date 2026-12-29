@@ -17,3 +17,7 @@ db.sqlite3-journal
 
 # Static collected files / media
 media/
+# Generated analytics: regenerate from the database
+/static/reports/*.png
+
+.venv/
